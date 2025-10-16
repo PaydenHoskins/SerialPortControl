@@ -1,8 +1,8 @@
 ﻿Imports System.IO.Ports
 
 Public Class SerialPortForm
-
-
+    Public data(1) As Byte
+    Public timerState As Integer
     Sub Connect()
         SerialPort1.Close()
         SerialPort1.BaudRate = 115200
@@ -55,5 +55,25 @@ Public Class SerialPortForm
     Private Sub ExitButton_Click(sender As Object, e As EventArgs) Handles ExitButton.Click
         SerialPort1.Close()
         Me.Close()
+    End Sub
+
+    Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
+        Connect()
+        data(0) = &H20
+        Select Case timerState
+            Case 1 : data(1) = &B1
+            Case 2 : data(1) = &B10
+            Case 3 : data(1) = &B100
+            Case 4 : data(1) = &B1000
+            Case 5 : data(1) = &B10000
+            Case 6 : data(1) = &B100000
+            Case 7 : data(1) = &B1000000
+            Case 8 : data(1) = &B10000000
+        End Select
+
+        timerState += 1
+        If timerState > 8 Then timerState = 1
+
+        SerialPort1.Write(data, 0, 2)
     End Sub
 End Class

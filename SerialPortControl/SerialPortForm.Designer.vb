@@ -26,6 +26,7 @@ Partial Class SerialPortForm
         Me.SerialPort1 = New System.IO.Ports.SerialPort(Me.components)
         Me.Label1 = New System.Windows.Forms.Label()
         Me.ExitButton = New System.Windows.Forms.Button()
+        Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
         Me.SuspendLayout()
         '
         'SerialPort1
@@ -41,12 +42,17 @@ Partial Class SerialPortForm
         '
         'ExitButton
         '
-        Me.ExitButton.Location = New System.Drawing.Point(475, 347)
+        Me.ExitButton.Location = New System.Drawing.Point(354, 390)
         Me.ExitButton.Name = "ExitButton"
         Me.ExitButton.Size = New System.Drawing.Size(75, 23)
         Me.ExitButton.TabIndex = 1
         Me.ExitButton.Text = "EXIT"
         Me.ExitButton.UseVisualStyleBackColor = True
+        '
+        'Timer1
+        '
+        Me.Timer1.Enabled = True
+        Me.Timer1.Interval = 500
         '
         'SerialPortForm
         '
@@ -65,4 +71,5 @@ Partial Class SerialPortForm
     Friend WithEvents SerialPort1 As IO.Ports.SerialPort
     Friend WithEvents Label1 As Label
     Friend WithEvents ExitButton As Button
+    Friend WithEvents Timer1 As Timer
 End Class
